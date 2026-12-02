@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notas dos Alunos</title>
+    <link rel="stylesheet" href="estilo.css">
+</head>
+
+<body>
+    <main class="pagina-cadastro">
+        <header class="cabecalho-cadastro">
+            <span class="page">Sistema Escolar</span>
+            <h1>Notas dos Alunos</h1>
+            <p>Selecione um aluno para consultar a nota e a média para aprovação.</p>
+            <a class="link-voltar" href="index.html">← Voltar para tela principal</a>
+        </header>
+
+        <section class="form-grid">
+            <div class="campo campo-grande">
+                <label for="aluno">Aluno:</label>
+                <select id="aluno" onchange="ListarBoletim()" required>
+                    <option value="">Carregando alunos...</option>
+                </select>
+            </div>
+        </section>
+
+        <section class="lista-alunos">
+            <h2>Boletim</h2>
+            <div class="tabela-boletim">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Nome</th>
+                            <th>Matéria</th>
+                            <th>Nota do aluno</th>
+                            <th>Média para aprovação</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="listaBoletim">
+                        <tr>
+                            <td colspan="5">Selecione um aluno para consultar o boletim.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+    <script src="notas.js"></script>
+</body>
+
+</html>

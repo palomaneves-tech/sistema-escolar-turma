@@ -71,25 +71,42 @@ class Professor extends Pessoa {
     }
 }
 
-// TODO (GRUPO 1): Criar aqui a classe Nota (matriculaAluno, materia, nota1, nota2) com método calcularMedia()
+class Nota {
+    constructor(matriculaAluno, materia, nota, mediaMinima = 6) {
+        this.matriculaAluno = matriculaAluno;
+        this.materia = materia;
+        this.nota = Number(nota);
+        this.mediaMinima = Number(mediaMinima);
+    }
+
+    toJSON() {
+        return {
+            matriculaAluno: this.matriculaAluno,
+            materia: this.materia,
+            nota: this.nota,
+            mediaMinima: this.mediaMinima
+        };
+    }
+}
 
 class Sistema {
     constructor() {
         this.alunos = [];
         this.professores = [];
-        // TODO (GRUPO 1): Adicionar this.notas = [];
+        this.notas = [];
         this.carregarDados();
     }
 
     salvarDados() {
         localStorage.setItem("sistema_alunos", JSON.stringify(this.alunos));
         localStorage.setItem("sistema_professores", JSON.stringify(this.professores));
-        // TODO (GRUPO 1): Salvar sistema_notas no localStorage
+        localStorage.setItem("sistema_notas", JSON.stringify(this.notas));
     }
 
     carregarDados() {
         const alunosSalvos = JSON.parse(localStorage.getItem("sistema_alunos")) || [];
         const profsSalvos = JSON.parse(localStorage.getItem("sistema_professores")) || [];
+        const notasSalvas = JSON.parse(localStorage.getItem("sistema_notas")) || [];
 
         this.alunos = alunosSalvos.map(a => new Aluno(
             a.nome, a.cpf, a.dataNascimento, a.matricula, a.email, a.telefone, a.turno, a.curso
@@ -97,7 +114,16 @@ class Sistema {
         this.professores = profsSalvos.map(p => new Professor(
             p.nome, p.cpf, p.dataNascimento, p.materia, p.email, p.telefone, p.turno
         ));
-        // TODO (GRUPO 1): Carregar sistema_notas do localStorage
+        this.notas = notasSalvas.map(n => {
+            if (n.nota !== undefined) {
+                return new Nota(n.matriculaAluno, n.materia, n.nota, n.mediaMinima ?? 6);
+            }
+
+            const notaLegada = n.nota2 === null || n.nota2 === undefined
+                ? Number(n.nota1)
+                : (Number(n.nota1) + Number(n.nota2)) / 2;
+            return new Nota(n.matriculaAluno, n.materia, notaLegada, 6);
+        });
     }
 
     adicionar_Aluno(aluno) {
@@ -107,6 +133,11 @@ class Sistema {
 
     adicionar_Professor(professor) {
         this.professores.push(professor);
+        this.salvarDados();
+    }
+
+    adicionarNota(nota) {
+        this.notas.push(nota);
         this.salvarDados();
     }
 
