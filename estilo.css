@@ -405,3 +405,24 @@ button:hover {
     border-radius: 8px;
     font-size: 15px;
 }
+
+.tabela-boletim {
+    overflow-x: auto;
+}
+
+.tabela-boletim table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.tabela-boletim th,
+.tabela-boletim td {
+    padding: 12px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.tabela-boletim th {
+    color: #581c87;
+    background: #faf5ff;
+}

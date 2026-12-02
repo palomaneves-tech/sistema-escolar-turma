@@ -33,7 +33,11 @@ function CadastrarAluno() {
     const turno = document.getElementById("turno").value;
     const curso = document.getElementById("curso").value;
 
-    // TODO (GRUPO 2): Validar CPF usando validaCPF(cpf) e impedir matrícula duplicada
+    if (!validaCPF(cpf)) {
+        alert("Informe um CPF válido.");
+        document.getElementById("CPF").focus();
+        return;
+    }
 
     const aluno = new Aluno(nome, cpf, dataNascimento, matricula, email, telefone, turno, curso);
     sistema.adicionar_Aluno(aluno);

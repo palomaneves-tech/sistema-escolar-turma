@@ -156,37 +156,42 @@ class Professor extends Pessoa {
     }
 }
 
+class Nota {
+    constructor(matriculaAluno, materia, nota, mediaMinima = 6) {
+        this.matriculaAluno = matriculaAluno;
+        this.materia = materia;
+        this.nota = Number(nota);
+        this.mediaMinima = Number(mediaMinima);
+    }
 
-/* =========================================
-   CLASSE SISTEMA
-   ========================================= */
+    toJSON() {
+        return {
+            matriculaAluno: this.matriculaAluno,
+            materia: this.materia,
+            nota: this.nota,
+            mediaMinima: this.mediaMinima
+        };
+    }
+}
 
 class Sistema {
     constructor() {
         this.alunos = [];
         this.professores = [];
-
+        this.notas = [];
         this.carregarDados();
     }
 
     salvarDados() {
-        localStorage.setItem(
-            "sistema_alunos",
-            JSON.stringify(this.alunos)
-        );
-
-        localStorage.setItem(
-            "sistema_professores",
-            JSON.stringify(this.professores)
-        );
+        localStorage.setItem("sistema_alunos", JSON.stringify(this.alunos));
+        localStorage.setItem("sistema_professores", JSON.stringify(this.professores));
+        localStorage.setItem("sistema_notas", JSON.stringify(this.notas));
     }
 
     carregarDados() {
-        const alunosSalvos =
-            JSON.parse(localStorage.getItem("sistema_alunos")) || [];
-
-        const profsSalvos =
-            JSON.parse(localStorage.getItem("sistema_professores")) || [];
+        const alunosSalvos = JSON.parse(localStorage.getItem("sistema_alunos")) || [];
+        const profsSalvos = JSON.parse(localStorage.getItem("sistema_professores")) || [];
+        const notasSalvas = JSON.parse(localStorage.getItem("sistema_notas")) || [];
 
         this.alunos = alunosSalvos.map(a => new Aluno(
             a.nome,
@@ -208,6 +213,16 @@ class Sistema {
             p.telefone,
             p.turno
         ));
+        this.notas = notasSalvas.map(n => {
+            if (n.nota !== undefined) {
+                return new Nota(n.matriculaAluno, n.materia, n.nota, n.mediaMinima ?? 6);
+            }
+
+            const notaLegada = n.nota2 === null || n.nota2 === undefined
+                ? Number(n.nota1)
+                : (Number(n.nota1) + Number(n.nota2)) / 2;
+            return new Nota(n.matriculaAluno, n.materia, notaLegada, 6);
+        });
     }
 
     adicionar_Aluno(aluno) {
@@ -220,7 +235,10 @@ class Sistema {
         this.salvarDados();
     }
 
-    // EXCLUIR ALUNO
+    adicionarNota(nota) {
+        this.notas.push(nota);
+        this.salvarDados();
+    }
 
     removerAlunos(matricula) {
         this.alunos = this.alunos.filter(
