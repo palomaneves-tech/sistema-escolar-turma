@@ -13,9 +13,45 @@
         <header class="cabecalho-cadastro">
             <span class="page">Sistema Escolar</span>
             <h1>Notas dos Alunos</h1>
-            <p>Selecione um aluno para consultar a nota e a média para aprovação.</p>
+            <p>Lance notas e consulte o boletim dos alunos.</p>
             <a class="link-voltar" href="index.html">← Voltar para tela principal</a>
         </header>
+
+        <section class="lista-alunos">
+            <h2>Lançar notas</h2>
+            <form id="formNota">
+                <div class="form-grid">
+                    <div class="campo campo-grande">
+                        <label for="alunoNota">Aluno:</label>
+                        <select id="alunoNota" required>
+                            <option value="">Carregando alunos...</option>
+                        </select>
+                    </div>
+
+                    <div class="campo campo-grande">
+                        <label for="materiaNota">Matéria:</label>
+                        <input type="text" id="materiaNota" placeholder="Digite a matéria" required>
+                    </div>
+
+                    <div class="campo">
+                        <label for="notaAluno">Nota do aluno:</label>
+                        <input type="number" id="notaAluno" min="0" max="10" step="0.1" required>
+                    </div>
+
+                    <div class="campo">
+                        <label for="mediaMinima">Média para aprovação:</label>
+                        <input type="number" id="mediaMinima" min="0" max="10" step="0.1" value="6" required>
+                    </div>
+                </div>
+                <p>A situação do aluno será calculada automaticamente com base na média para aprovação.</p>
+
+                <div class="acoes">
+                    <button type="button" onclick="CadastrarNota()">Salvar nota</button>
+                </div>
+            </form>
+        </section>
+
+        <div id="listaProfessores" hidden></div>
 
         <section class="form-grid">
             <div class="campo campo-grande">
@@ -50,6 +86,7 @@
     </main>
 
     <script src="script.js"></script>
+    <script src="professor.js"></script>
     <script src="notas.js"></script>
 </body>
 
