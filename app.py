@@ -54,7 +54,7 @@ def excluir_aluno(matricula):
     conexao.close()
     if excluidos ==0:
         return jsonify({"erro": "Aluno não encontrado"}), 404
-    return jsonify({"mensagem": "Aluno excluído com sucesso!"}), 
+    return jsonify({"mensagem": "Aluno excluído com sucesso!"}), 200
 #======================================
 #ROTAS DE PROFESSORES
 #======================================
@@ -129,7 +129,7 @@ def excluir_professor(cpf):
     conexao.close()
     if excluidos == 0:
         return jsonify({"erro": "Professor não encontrado"}), 404
-    return jsonify({"mensagem": "Professor excluído com sucesso!"})
+    return jsonify({"mensagem": "Professor excluído com sucesso!"}), 200
 #===============================
 #CADASTRO DE USUÁRIO E LOGIN
 #==============================
