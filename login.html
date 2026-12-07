@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Entrar - Sistema Escolar</title>
+    <link rel="stylesheet" href="estilo.css">
+</head>
+
+<body class="login-page">
+    <main class="pagina-login">
+        <header class="cabecalho-login">
+            <span class="page">Sistema Escolar</span>
+            <h1>Bem-vindo</h1>
+            <p>Entre com seus dados para continuar.</p>
+        </header>
+
+        <form class="formulario-login" method="post">
+            <div class="campo">
+                <label for="email">E-mail</label>
+                <input type="email" id="email" name="email" placeholder="seuemail@exemplo.com"
+                    autocomplete="username" required>
+            </div>
+
+            <div class="campo">
+                <label for="senha">Senha</label>
+                <input type="password" id="senha" name="senha" placeholder="Digite sua senha"
+                    autocomplete="current-password" required>
+            </div>
+
+            <button type="submit">Entrar</button>
+        </form>
+
+        <footer class="rodape-login">
+            <a class="link-voltar" href="index.html">Voltar para a tela principal</a>
+        </footer>
+    </main>
+</body>
+
+</html>
