@@ -426,75 +426,19 @@ button:hover {
     color: #581c87;
     background: #faf5ff;
 }
-
-/* =========================
-    PÁGINA DE LOGIN
-   ========================= */
-
-
-
-.login-page {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 24px 16px;
-}
-
-.pagina-login {
+#pesquisaProfessor {
     width: 100%;
-    max-width: 430px;
-    padding: 40px;
-    background: white;
-    border: 1px solid #e9d5ff;
-    border-radius: 20px;
-    box-shadow: 0 10px 30px rgba(76, 29, 149, 0.12);
+    padding: 12px;
+    margin-bottom: 20px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    font-size: 15px;
 }
-
-.cabecalho-login {
-    margin-bottom: 30px;
-    text-align: center;
-}
-
-.cabecalho-login .page {
+.lista-professores h2 {
+    color: #581c87;
     margin-bottom: 12px;
 }
 
-.cabecalho-login h1 {
-    margin-bottom: 10px;
-    color: #4c1d95;
-    font-size: 30px;
+.botao-editar {
+    margin-right: 8px;
 }
-
-.cabecalho-login p {
-    color: #6b7280;
-    line-height: 1.5;
-}
-
-.formulario-login {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-}
-
-.formulario-login button {
-    width: 100%;
-    margin-top: 4px;
-    padding: 13px 18px;
-    font-size: 16px;
-}
-
-.rodape-login {
-    margin-top: 24px;
-    text-align: center;
-}
-
-@media (max-width: 600px) {
-    .pagina-login {
-        padding: 30px 22px;
-    }
-
-    .cabecalho-login h1 {
-        font-size: 26px;
-    }
-}
-
