@@ -47,6 +47,13 @@ function CadastrarAluno() {
 }
 
 // TODO (GRUPO 2): Criar função ExcluirAluno(matricula)
+function ExcluirAluno(matricula) {
+    if (confirm("Tem certeza que deseja excluir este aluno?")) {
+        sistema.remover_Aluno(matricula);
+        ListarAlunos();
+    }
+}
+
 // TODO (GRUPO 2): Criar função PesquisarAlunos() conectada ao input #pesquisaAluno
 
 document.addEventListener("DOMContentLoaded", () => {
