@@ -1,3 +1,5 @@
+let professorEmEdicao = null;
+
 function ListarProfessores(listaParaExibir = sistema.professores) {
     const lista = document.getElementById("listaProfessores");
     if (listaParaExibir.length === 0) {
@@ -27,7 +29,13 @@ function ListarProfessores(listaParaExibir = sistema.professores) {
         botaoExcluir.textContent = "Excluir";
         botaoExcluir.addEventListener("click", () => ExcluirProfessor(prof.cpf));
 
-        card.append(nome, cpf, materia, turno, botaoExcluir);
+        const botaoEditar = document.createElement("button");
+        botaoEditar.type = "button";
+        botaoEditar.className = "botao-editar";
+        botaoEditar.textContent = "Editar";
+        botaoEditar.addEventListener("click", () => EditarProfessor(prof));
+
+        card.append(nome, cpf, materia, turno, botaoEditar, botaoExcluir);
         lista.appendChild(card);
     });
 }
@@ -36,6 +44,7 @@ function CadastrarProfessor() {
     const form = document.getElementById("formProfessor");
     if (!form.reportValidity()) return;
 
+    const estavaEditando = Boolean(professorEmEdicao);
     const nome = document.getElementById("nome").value.trim();
     const cpf = document.getElementById("CPF").value.trim();
     const dataNascimento = document.getElementById("dataNascimento").value;
@@ -54,16 +63,36 @@ function CadastrarProfessor() {
         return;
     }
 
-    if (sistema.professores.some(prof => prof.cpf === cpf)) {
+    if (sistema.professores.some(prof =>
+        prof.cpf === cpf && prof !== professorEmEdicao
+    )) {
         alert("Já existe um professor cadastrado com este CPF.");
         return;
     }
 
-    const professor = new Professor(nome, cpf, dataNascimento, materia, email, telefone, turno);
-    sistema.adicionar_Professor(professor);
-    ListarProfessores();
+    if (professorEmEdicao) {
+        professorEmEdicao.setNome(nome);
+        professorEmEdicao.cpf = cpf;
+        professorEmEdicao.dataNascimento = dataNascimento;
+        professorEmEdicao.materia = materia;
+        professorEmEdicao.email = email;
+        professorEmEdicao.telefone = telefone;
+        professorEmEdicao.turno = turno;
+        sistema.salvarDados();
+        professorEmEdicao = null;
+        document.getElementById("botaoCadastrarProfessor").textContent = "Cadastrar Professor";
+    } else {
+        const professor = new Professor(nome, cpf, dataNascimento, materia, email, telefone, turno);
+        sistema.adicionar_Professor(professor);
+    }
+
     form.reset();
-    alert("Professor cadastrado com sucesso!");
+    if (estavaEditando) {
+        PesquisarProfessores();
+    } else {
+        ListarProfessores();
+    }
+    alert(estavaEditando ? "Professor atualizado com sucesso!" : "Professor cadastrado com sucesso!");
 }
 
 function PreencherAlunosNota() {
@@ -112,10 +141,44 @@ function CadastrarNota() {
     alert("Nota salva com sucesso!");
 }
 
+function ExcluirProfessor(cpf) {
+    if (!confirm("Tem certeza que deseja excluir este professor?")) return;
+
+    sistema.removerProfessor(cpf);
+    PesquisarProfessores();
+}
+
+function EditarProfessor(professor) {
+    professorEmEdicao = professor;
+    document.getElementById("nome").value = professor.getNome();
+    document.getElementById("CPF").value = professor.cpf;
+    document.getElementById("dataNascimento").value = professor.dataNascimento;
+    document.getElementById("email").value = professor.email;
+    document.getElementById("telefone").value = professor.telefone;
+    document.getElementById("turno").value = professor.turno;
+    document.getElementById("materia").value = professor.materia;
+    document.getElementById("botaoCadastrarProfessor").textContent = "Salvar alterações";
+    document.getElementById("formProfessor").scrollIntoView({ behavior: "smooth" });
+}
+
+function PesquisarProfessores() {
+    const termo = document.getElementById("pesquisaProfessor").value.trim().toLowerCase();
+    const resultados = sistema.professores.filter(prof =>
+        prof.getNome().toLowerCase().includes(termo) ||
+        prof.materia.toLowerCase().includes(termo) ||
+        prof.cpf.includes(termo)
+    );
+
+    ListarProfessores(resultados);
+}
+
 // TODO (GRUPO 3): Criar função ExcluirProfessor(cpf)
+
+
 // TODO (GRUPO 3): Criar campo de busca no professor.html e função PesquisarProfessores()
 
 document.addEventListener("DOMContentLoaded", () => {
     ListarProfessores();
     PreencherAlunosNota();
+    document.getElementById("pesquisaProfessor").addEventListener("input", PesquisarProfessores);
 });

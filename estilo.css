@@ -426,3 +426,19 @@ button:hover {
     color: #581c87;
     background: #faf5ff;
 }
+#pesquisaProfessor {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 20px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    font-size: 15px;
+}
+.lista-professores h2 {
+    color: #581c87;
+    margin-bottom: 12px;
+}
+
+.botao-editar {
+    margin-right: 8px;
+}
